@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocacional Completo - Metodologia Holland</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- TELA 1: APRESENTAÇÃO E CADASTRO -->
+        <div id="tela-apresentacao" class="tela-ativa">
+            <h1>Descubra Seu Futuro Profissional</h1>
+            <p>Faça nosso teste vocacional gratuito baseado na renomada <strong>Metodologia Holland</strong> e descubra quais carreiras combinam perfeitamente com a sua personalidade, hobbies e interesses.</p>
+            
+            <form id="form-cadastro" onsubmit="iniciarTeste(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="nascimento">Data de Nascimento:</label>
+                    <input type="date" id="nascimento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="escolaridade">Escolaridade Atual:</label>
+                    <select id="escolaridade" required>
+                        <option value="">Selecione...</option>
+                        <option value="Ensino Fundamental">Ensino Fundamental</option>
+                        <option value="Ensino Médio - Curtindo">Ensino Médio (Cursando)</option>
+                        <option value="Ensino Médio - Concluído">Ensino Médio (Concluído)</option>
+                        <option value="Superior - Cursando">Ensino Superior (Cursando)</option>
+                        <option value="Superior - Concluído">Ensino Superior (Concluído)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cursos">Cursos que já fez ou faz:</label>
+                    <input type="text" id="cursos" placeholder="Ex: Inglês, Informática, Técnico...">
+                </div>
+
+                <div class="form-group">
+                    <label for="profissao">Profissão atual ou dos sonhos:</label>
+                    <input type="text" id="profissao" placeholder="Ex: Desenvolvedor, Médico, Administrador...">
+                </div>
+
+                <div class="form-group">
+                    <label for="experiencia">Experiência profissional (se houver):</label>
+                    <textarea id="experiencia" rows="2" placeholder="Conte brevemente se já trabalhou com algo..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primario">Começar Teste Gratuito</button>
+            </form>
+        </div>
+
+        <!-- TELA 2: QUIZ / PERGUNTAS -->
+        <div id="quiz" style="display: none;">
+            <div class="barra-progresso-container">
+                <div id="progresso" class="barra-progresso"></div>
+            </div>
+            <span id="contador-pergunta" class="contador">Pergunta 1 de 15</span>
+            
+            <h2 id="texto-pergunta">Carregando pergunta...</h2>
+            
+            <div id="caixa-opcoes" class="opcoes-grid">
+                <!-- As opções serão injetadas via JavaScript -->
+            </div>
+        </div>
+
+        <!-- TELA 3: RESULTADO -->
+        <div id="resultado" style="display: none;">
+            <h2>Resultado do seu Teste Vocacional</h2>
+            <p id="saudacao-usuario" class="saudacao"></p>
+
+            <div class="resultado-destaque">
+                <h3 id="perfil-titulo"></h3>
+                <p id="perfil-descricao"></p>
+            </div>
+
+            <div class="bloco-carreiras">
+                <h3>Sugestões de Carreiras Ideais para Você:</h3>
+                <p class="instrucao-clique">Clique nas opções abaixo para ver os detalhes da justificativa:</p>
+                <div id="lista-carreiras-dropdowns" class="accordion">
+                    <!-- Os itens dropdown (accordion) serão inseridos aqui -->
+                </div>
+            </div>
+
+            <div class="bloco-premium">
+                <h3>Quer o Relatório Profissional Completo com Plano de Carreira Detalhado?</h3>
+                <p>Desbloqueie agora análises aprofundadas, guia de faculdades, salários médios e o passo a passo para o sucesso na sua área por apenas <strong>R$ 4,90</strong>.</p>
+                <button onclick="desbloquearRelatorioCompleto()" class="btn-mercado-pago">Desbloquear Relatório Completo (R$ 4,90)</button>
+            </div>
+
+            <!-- SEÇÃO DE FEEDBACK DIRETO PARA O SEU E-MAIL -->
+            <div class="bloco-feedback">
+                <h3>Deixe seu Feedback</h3>
+                <p>O que você achou do teste? Sua opinião é muito importante para nós!</p>
+                
+                <div class="form-group">
+                    <textarea id="texto-feedback" rows="3" placeholder="Escreva seu comentário ou sugestão aqui..."></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="input-email-news" placeholder="Digite o seu e-mail">
+                </div>
+                <button type="button" onclick="enviarFeedbackEmail()" class="btn-secundario">Enviar Feedback</button>
+            </div>
+
+            <button onclick="reiniciarTeste()" class="btn-texto">Refazer Teste</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
