@@ -501,6 +501,77 @@ header p {
     border-color: var(--texto-mutado);
 }
 
+/* --- ESTILO DA CAIXA RETRÁTIL DO MÉTODO HOLLAND --- */
+.metodo-holland-box {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--azul-escuro);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    text-align: left;
+    transition: border-color 0.2s;
+}
+
+.metodo-holland-box[open] {
+    border-color: var(--azul-medio);
+    background-color: rgba(0, 180, 216, 0.05);
+}
+
+.metodo-holland-box summary {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul-brilhante);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    list-style: none; /* Remove a setinha padrão feia do navegador */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Adiciona um ícone customizado de seta */
+.metodo-holland-box summary::after {
+    content: "▼";
+    font-size: 0.75rem;
+    color: var(--azul-medio);
+    transition: transform 0.3s;
+}
+
+.metodo-holland-box[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.metodo-holland-box summary:hover {
+    color: var(--texto-claro);
+}
+
+.metodo-holland-box p {
+    font-size: 0.88rem;
+    color: var(--texto-mutado);
+    line-height: 1.5;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.metodo-holland-box ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+    color: var(--texto-mutado);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.metodo-holland-box li {
+    margin-bottom: 4px;
+}
+
+.metodo-holland-box strong {
+    color: var(--azul-brilhante);
+}
+
 /* --- RESPONSIVIDADE --- */
 @media (max-width: 480px) {
     body {
