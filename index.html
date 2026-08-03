@@ -10,13 +10,11 @@
 
     <div class="container">
         <!-- TELA 1: APRESENTAÇÃO E CADASTRO -->
-    
-        
         <div id="tela-apresentacao" class="tela-ativa">
             <h1>Descubra Seu Futuro Profissional</h1>
             <p>Faça nosso teste vocacional gratuito baseado na renomada <strong>Metodologia Holland</strong> e descubra quais carreiras combinam perfeitamente com a sua personalidade, hobbies e interesses.</p>
 
-            <!-- NOVO: Caixa retrátil explicando o Método Holland -->
+            <!-- Caixa retrátil explicando o Método Holland -->
             <details class="metodo-holland-box">
                 <summary>🔍 O que é a Metodologia Holland (RIASEC)?</summary>
                 <p>Criada pelo psicólogo John Holland, essa teoria postula que a escolha de uma carreira é uma expressão da personalidade. O modelo divide as pessoas e os ambientes de trabalho em 6 perfis:</p>
@@ -31,8 +29,6 @@
                 <p>O teste cruza suas respostas para identificar quais desses traços mais se destacam em você!</p>
             </details>
 
-    <form id="form-cadastro" onsubmit="iniciarTeste(event)">
-            
             <form id="form-cadastro" onsubmit="iniciarTeste(event)">
                 <div class="form-group">
                     <label for="nome">Nome Completo:</label>
@@ -49,7 +45,7 @@
                     <select id="escolaridade" required>
                         <option value="">Selecione...</option>
                         <option value="Ensino Fundamental">Ensino Fundamental</option>
-                        <option value="Ensino Médio - Curtindo">Ensino Médio (Cursando)</option>
+                        <option value="Ensino Médio - Cursando">Ensino Médio (Cursando)</option>
                         <option value="Ensino Médio - Concluído">Ensino Médio (Concluído)</option>
                         <option value="Superior - Cursando">Ensino Superior (Cursando)</option>
                         <option value="Superior - Concluído">Ensino Superior (Concluído)</option>
@@ -107,13 +103,7 @@
                 </div>
             </div>
 
-            <div class="bloco-premium">
-                <h3>Quer o Relatório Profissional Completo com Plano de Carreira Detalhado?</h3>
-                <p>Desbloqueie agora análises aprofundadas, guia de faculdades, salários médios e o passo a passo para o sucesso na sua área por apenas <strong>R$ 4,90</strong>.</p>
-                <button onclick="desbloquearRelatorioCompleto()" class="btn-mercado-pago">Desbloquear Relatório Completo (R$ 4,90)</button>
-            </div>
-
-            <!-- SEÇÃO DE FEEDBACK DIRETO PARA O SEU E-MAIL -->
+            <!-- SEÇÃO DE FEEDBACK -->
             <div class="bloco-feedback">
                 <h3>Deixe seu Feedback</h3>
                 <p>O que você achou do teste? Sua opinião é muito importante para nós!</p>
@@ -127,7 +117,19 @@
                 <button type="button" onclick="enviarFeedbackEmail()" class="btn-secundario">Enviar Feedback</button>
             </div>
 
-            <button onclick="reiniciarTeste()" class="btn-texto">Refazer Teste</button>
+            <!-- BLOCO: APOIE O DESENVOLVEDOR (Movido para logo após o feedback) -->
+            <div class="bloco-apoio" style="margin-top: 25px; padding: 20px; background-color: var(--bg-principal); border: 1px solid var(--azul-escuro); border-radius: 10px; text-align: center;">
+                <h3 style="color: var(--azul-brilhante); margin-bottom: 8px;">☕ Gostou do projeto? Apoie o criador!</h3>
+                <p style="font-size: 0.9rem; color: var(--texto-mutado); margin-bottom: 15px;">
+                    Este é um projeto independente e gratuito. Se essa ferramenta te ajudou de alguma forma e você quer incentivar novos projetos, considere pagar um cafezinho (R$ 4,50) para apoiar o meu trabalho!
+                </p>
+                <!-- Lembre-se de colocar o seu link real do Mercado Pago no 'href' abaixo -->
+                <a href="SEU_LINK_DO_MERCADO_PAGO_AQUI" target="_blank" class="btn-mercado-pago" style="text-decoration: none; display: inline-block;">
+                    Apoiar o Projeto (R$ 4,50) 🚀
+                </a>
+            </div>
+
+            <button onclick="reiniciarTeste()" class="btn-texto" style="margin-top: 20px;">Refazer Teste</button>
         </div>
     </div>
 
