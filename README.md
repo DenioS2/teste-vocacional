@@ -1,4 +1,4 @@
-# 🧠 Teste Vocacional - Metodologia Holland
+#  Teste Vocacional - Metodologia Holland
 
 Aplicação web interativa desenvolvida com foco em orientação profissional, baseada na renomada **Metodologia Holland** (RIASEC). O sistema analisa as respostas do usuário para sugerir as melhores opções de carreiras alinhadas à sua personalidade e interesses.
 
@@ -11,14 +11,14 @@ Aplicação web interativa desenvolvida com foco em orientação profissional, b
 
 ---
 
-## 🚀 Demonstração
+##  Demonstração
 
 Você pode acessar o projeto rodando online através do link abaixo:
 🔗 **https://denios2.github.io/teste-vocacional/**
 
 ---
 
-## 🎯 Sobre o Projeto
+##  Sobre o Projeto
 
 Este projeto nasceu com o objetivo de criar uma ferramenta acessível e intuitiva para ajudar jovens e profissionais em transição de carreira a entenderem melhor seus perfis profissionais. 
 
@@ -26,7 +26,7 @@ Utilizando o framework teórico de John Holland, o teste categoriza e pontua ten
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 * **Formulário Inicial:** Coleta de dados básicos e expectativas do usuário.
 * **Quiz Dinâmico:** Perguntas progressivas baseadas em cenários práticos.
@@ -37,7 +37,7 @@ Utilizando o framework teórico de John Holland, o teste categoriza e pontua ten
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
 O projeto foi construído utilizando tecnologias nativas da web, garantindo alta performance e leveza sem dependências complexas:
 
@@ -47,7 +47,7 @@ O projeto foi construído utilizando tecnologias nativas da web, garantindo alta
 
 ---
 
-## 📂 Estrutura de Arquivos
+##  Estrutura de Arquivos
 
 ```text
 ├── index.html       # Estrutura principal com todas as views do app
