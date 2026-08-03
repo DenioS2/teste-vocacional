@@ -1,4 +1,4 @@
-// --- DADOS DO USUÁRIO ---
+// --- DADOS DO USUÁRIOS ---
 let dadosUsuario = {
     nome: "",
     nascimento: "",
@@ -298,6 +298,20 @@ function processarResposta(perfilSelecionado) {
     carregarPergunta();
 }
 
+// FUNÇÃO AUXILIAR PARA CALCULAR O PERFIL VENCEDOR
+function calcularPerfilPredominante() {
+    let maiorPerfil = "R";
+    let maiorPontos = -1;
+    
+    for (const perfil in pontuacao) {
+        if (pontuacao[perfil] > maiorPontos) {
+            maiorPontos = pontuacao[perfil];
+            maiorPerfil = perfil;
+        }
+    }
+    return perfis[maiorPerfil] ? perfis[maiorPerfil].titulo : maiorPerfil;
+}
+
 function mostrarResultado() {
     document.getElementById("progresso").style.width = "100%";
     document.getElementById("quiz").style.display = "none";
@@ -352,7 +366,7 @@ function mostrarResultado() {
     });
 }
 
-// FUNÇÃO DE FEEDBACK INTEGRADA COM O SEU FORMSPREE
+// FUNÇÃO DE FEEDBACK INTEGRADA COM O SEU FORMSPREE (ENVIANDO CADASTRO + TESTE + FEEDBACK)
 async function enviarFeedbackEmail() {
     const feedback = document.getElementById("texto-feedback").value;
     const emailUsuario = document.getElementById("input-email-news").value;
@@ -361,6 +375,8 @@ async function enviarFeedbackEmail() {
         alert("Por favor, insira um e-mail válido.");
         return;
     }
+
+    const perfilResultado = calcularPerfilPredominante();
 
     try {
         const resposta = await fetch("https://formspree.io/f/mzdnnlpo", {
@@ -371,7 +387,15 @@ async function enviarFeedbackEmail() {
             body: JSON.stringify({
                 email: emailUsuario,
                 feedback: feedback,
-                nomeUsuario: dadosUsuario.nome
+                // Dados completos de cadastro do usuário
+                nome: dadosUsuario.nome,
+                nascimento: dadosUsuario.nascimento,
+                escolaridade: dadosUsuario.escolaridade,
+                cursos: dadosUsuario.cursos,
+                profissao: dadosUsuario.profissao,
+                experiencia: dadosUsuario.experiencia,
+                // Resultado do teste
+                perfilPredominante: perfilResultado
             })
         });
 
