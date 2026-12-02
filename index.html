@@ -1,139 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste Vocacional Completo - Metodologia Holland</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div class="container">
-        <!-- TELA 1: APRESENTAÇÃO E CADASTRO -->
-        <div id="tela-apresentacao" class="tela-ativa">
-            <h1>Descubra Seu Futuro Profissional</h1>
-            <p>Faça nosso teste vocacional gratuito baseado na renomada <strong>Metodologia Holland</strong> e descubra quais carreiras combinam perfeitamente com a sua personalidade, hobbies e interesses.</p>
-
-            <!-- Caixa retrátil explicando o Método Holland -->
-            <details class="metodo-holland-box">
-                <summary>🔍 O que é a Metodologia Holland (RIASEC)?</summary>
-                <p>Criada pelo psicólogo John Holland, essa teoria postula que a escolha de uma carreira é uma expressão da personalidade. O modelo divide as pessoas e os ambientes de trabalho em 6 perfis:</p>
-                <ul>
-                    <li><strong>R</strong>ealista (Prático, manual, construtivo)</li>
-                    <li><strong>I</strong>nvestigativo (Analítico, curioso, científico)</li>
-                    <li><strong>A</strong>rtístico (Criativo, expressivo, inovador)</li>
-                    <li><strong>S</strong>ocial (Ajudador, empático, comunicativo)</li>
-                    <li><strong>E</strong>mpreendedor (Líder, persuasivo, ambicioso)</li>
-                    <li><strong>C</strong>onvencional (Organizado, detalhista, estruturado)</li>
-                </ul>
-                <p>O teste cruza suas respostas para identificar quais desses traços mais se destacam em você!</p>
-            </details>
-
-            <form id="form-cadastro" onsubmit="iniciarTeste(event)">
-                <div class="form-group">
-                    <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" required placeholder="Digite seu nome">
-                </div>
-
-                <div class="form-group">
-                    <label for="nascimento">Data de Nascimento:</label>
-                    <input type="date" id="nascimento" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="escolaridade">Escolaridade Atual:</label>
-                    <select id="escolaridade" required>
-                        <option value="">Selecione...</option>
-                        <option value="Ensino Fundamental">Ensino Fundamental</option>
-                        <option value="Ensino Médio - Cursando">Ensino Médio (Cursando)</option>
-                        <option value="Ensino Médio - Concluído">Ensino Médio (Concluído)</option>
-                        <option value="Superior - Cursando">Ensino Superior (Cursando)</option>
-                        <option value="Superior - Concluído">Ensino Superior (Concluído)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="cursos">Cursos que já fez ou faz:</label>
-                    <input type="text" id="cursos" placeholder="Ex: Inglês, Informática, Técnico...">
-                </div>
-
-                <div class="form-group">
-                    <label for="profissao">Profissão atual ou dos sonhos:</label>
-                    <input type="text" id="profissao" placeholder="Ex: Desenvolvedor, Médico, Administrador...">
-                </div>
-
-                <div class="form-group">
-                    <label for="experiencia">Experiência profissional (se houver):</label>
-                    <textarea id="experiencia" rows="2" placeholder="Conte brevemente se já trabalhou com algo..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-primario">Começar Teste Gratuito</button>
-            </form>
-        </div>
-
-        <!-- TELA 2: QUIZ / PERGUNTAS -->
-        <div id="quiz" style="display: none;">
-            <div class="barra-progresso-container">
-                <div id="progresso" class="barra-progresso"></div>
-            </div>
-            <span id="contador-pergunta" class="contador">Pergunta 1 de 15</span>
-            
-            <h2 id="texto-pergunta">Carregando pergunta...</h2>
-            
-            <div id="caixa-opcoes" class="opcoes-grid">
-                <!-- As opções serão injetadas via JavaScript -->
-            </div>
-        </div>
-
-        <!-- TELA 3: RESULTADO -->
-        <div id="resultado" style="display: none;">
-            <h2>Resultado do seu Teste Vocacional</h2>
-            <p id="saudacao-usuario" class="saudacao"></p>
-
-            <div class="resultado-destaque">
-                <h3 id="perfil-titulo"></h3>
-                <p id="perfil-descricao"></p>
-            </div>
-
-            <div class="bloco-carreiras">
-                <h3>Sugestões de Carreiras Ideais para Você:</h3>
-                <p class="instrucao-clique">Clique nas opções abaixo para ver os detalhes da justificativa:</p>
-                <div id="lista-carreiras-dropdowns" class="accordion">
-                    <!-- Os itens dropdown (accordion) serão inseridos aqui -->
-                </div>
-            </div>
-
-            <!-- SEÇÃO DE FEEDBACK -->
-            <div class="bloco-feedback">
-                <h3>Deixe seu Feedback</h3>
-                <p>O que você achou do teste? Sua opinião é muito importante para nós!</p>
-                
-                <div class="form-group">
-                    <textarea id="texto-feedback" rows="3" placeholder="Escreva seu comentário ou sugestão aqui..."></textarea>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="input-email-news" placeholder="Digite o seu e-mail">
-                </div>
-                <button type="button" onclick="enviarFeedbackEmail()" class="btn-secundario">Enviar Feedback</button>
-            </div>
-
-            <!-- BLOCO: APOIE O DESENVOLVEDOR (Movido para logo após o feedback) -->
-            <div class="bloco-apoio" style="margin-top: 25px; padding: 20px; background-color: var(--bg-principal); border: 1px solid var(--azul-escuro); border-radius: 10px; text-align: center;">
-                <h3 style="color: var(--azul-brilhante); margin-bottom: 8px;"> Gostou do projeto? Apoie o criador!</h3>
-                <p style="font-size: 0.9rem; color: var(--texto-mutado); margin-bottom: 15px;">
-                    Este é um projeto independente e gratuito. Se essa ferramenta te ajudou de alguma forma e você quer incentivar novos projetos, considere pagar um cafezinho (R$ 4,50) para apoiar o meu trabalho!
-                    Porém de toda maneira, obrigado por usar meu teste e espero ter ajudado!
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="referrer" content="no-referrer" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self'"
+        />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Teste Vocacional Completo - Metodologia Holland</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="container">
+            <div class="eyebrow">ORIENTAÇÃO PROFISSIONAL · RIASEC</div>
+            <section id="tela-apresentacao">
+                <h1>Descubra Seu Futuro Profissional</h1>
+                <p>
+                    Explore seus interesses com 20 perguntas gratuitas inspiradas na metodologia
+                    Holland. Este questionário exploratório não é um instrumento psicológico
+                    validado.
                 </p>
-                <!-- Lembre-se de colocar o seu link real do Mercado Pago no 'href' abaixo -->
-                <a href="https://mpago.la/1GrqnKR" target="_blank" class="btn-mercado-pago" style="text-decoration: none; display: inline-block;">
-                    Apoiar o Projeto (R$ 4,50) 
-                </a>
-            </div>
-
-            <button onclick="reiniciarTeste()" class="btn-texto" style="margin-top: 20px;">Refazer Teste</button>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
+                <details>
+                    <summary>O que é a Metodologia Holland (RIASEC)?</summary>
+                    <p>
+                        John Holland descreveu seis tipos de interesses profissionais: Realista,
+                        Investigativo, Artístico, Social, Empreendedor e Convencional.
+                    </p>
+                </details>
+                <form id="form-cadastro">
+                    <label>Nome completo<input id="nome" maxlength="120" required /></label
+                    ><label>Data de nascimento<input type="date" id="nascimento" required /></label
+                    ><label
+                        >Escolaridade atual<select id="escolaridade" required>
+                            <option value="">Selecione...</option>
+                            <option>Ensino Fundamental</option>
+                            <option>Ensino Médio - Cursando</option>
+                            <option>Ensino Médio - Concluído</option>
+                            <option>Superior - Cursando</option>
+                            <option>Superior - Concluído</option>
+                        </select></label
+                    >
+                    <p class="small">
+                        O cadastro não altera a pontuação. A data de nascimento é usada apenas para
+                        calcular sua idade. Nome, idade e escolaridade só são enviados ao
+                        responsável pelo projeto via Formspree se você optar por enviar feedback.
+                    </p>
+                    <button>Começar Teste Gratuito</button>
+                </form>
+            </section>
+            <section id="quiz" hidden>
+                <div class="track"><div id="progresso"></div></div>
+                <p id="contador-pergunta" class="small"></p>
+                <h2 id="texto-pergunta" tabindex="-1"></h2>
+                <div id="caixa-opcoes"></div>
+                <button id="voltar" class="secondary">Voltar</button>
+            </section>
+            <section id="resultado" hidden>
+                <h2>Resultado do seu Teste Vocacional</h2>
+                <p id="saudacao-usuario"></p>
+                <div class="panel">
+                    <h3 id="perfil-titulo"></h3>
+                    <p id="perfil-descricao"></p>
+                    <div id="grafico"></div>
+                </div>
+                <h3>5 carreiras para explorar</h3>
+                <p class="small">
+                    Valores mensais brutos indicativos, não médias verificadas nem garantias. Variam
+                    por região, jornada e experiência.
+                </p>
+                <div id="lista-carreiras-dropdowns"></div>
+                <button id="pdf" class="secondary">Imprimir / salvar relatório em PDF</button>
+                <div class="panel no-print">
+                    <h3>Deixe seu Feedback</h3>
+                    <form id="feedback-form">
+                        <label
+                            >Comentário<textarea
+                                id="texto-feedback"
+                                maxlength="2000"
+                                required
+                            ></textarea></label
+                        ><label
+                            >E-mail<input
+                                type="email"
+                                id="input-email-news"
+                                maxlength="254"
+                                required
+                        /></label>
+                        <p class="small">
+                            Ao enviar, seu comentário, nome, e-mail, idade, escolaridade e perfil
+                            vocacional serão compartilhados com o responsável pelo projeto via
+                            Formspree. O envio é opcional, mas sua opinião ajuda a melhorar o teste
+                            e a criar novos projetos!
+                        </p>
+                        <button id="enviar">Enviar Feedback</button>
+                        <p id="feedback-status" role="status"></p>
+                    </form>
+                </div>
+                <div class="panel no-print apoio">
+                    <h3>Gostou do projeto? Apoie o criador!</h3>
+                    <p>
+                        Este teste é gratuito e foi criado para ajudar você a encontrar uma carreira
+                        que valorize seus talentos. Se ele te ajudou, recomendar o projeto ou
+                        contribuir com um cafezinho já faz a diferença!
+                    </p>
+                    <strong class="valor">R$ 4,50</strong
+                    ><img src="assets/pix-qrcode.jpeg" alt="QR Code PIX de contribuição" /><label
+                        >PIX Copia e Cola<textarea id="pix" readonly rows="3">
+00020126580014br.gov.bcb.pix01369f2938af-acd5-4d47-a720-a056902a0f9452040000530398654044.505802BR5923LUIS FILIPE BORBA SILVA6009Sao Paulo62290525REC6B106D30BEEFC21990182563044640</textarea
+                        ></label
+                    ><button id="copiar">Copiar código PIX</button>
+                    <p id="pix-status" role="status"></p>
+                    <p class="small">
+                        Confira o destinatário e valor no aplicativo do banco antes de pagar.
+                        Obrigado por utilizar o teste!
+                    </p>
+                </div>
+                <button id="reiniciar" class="secondary no-print">Refazer Teste</button>
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
 </html>
