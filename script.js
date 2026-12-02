@@ -1,12 +1,5 @@
 // --- DADOS DO USUÁRIOS ---
-let dadosUsuario = {
-    nome: "",
-    nascimento: "",
-    escolaridade: "",
-    cursos: "",
-    profissao: "",
-    experiencia: ""
-};
+let dadosUsuario = {nome:"", nascimento:"", escolaridade:""};
 
 // --- DADOS DO TESTE GRATUITO (15 Perguntas curtas e diretas baseadas em Holland, hobbies, campo, tecnologia, etc.) ---
 const perguntas = [
@@ -241,188 +234,23 @@ const perfis = {
     }
 };
 
-// --- VARIÁVEIS DE CONTROLE DO SISTEMA ---
-let perguntaAtual = 0;
-let pontuacao = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
-
-// --- FUNÇÕES DA APLICAÇÃO ---
-
-function iniciarTeste(event) {
-    event.preventDefault();
-    
-    // Capturar dados do formulário
-    dadosUsuario.nome = document.getElementById("nome").value;
-    dadosUsuario.nascimento = document.getElementById("nascimento").value;
-    dadosUsuario.escolaridade = document.getElementById("escolaridade").value;
-    dadosUsuario.cursos = document.getElementById("cursos").value;
-    dadosUsuario.profissao = document.getElementById("profissao").value;
-    dadosUsuario.experiencia = document.getElementById("experiencia").value;
-
-    // Transicionar telas
-    document.getElementById("tela-apresentacao").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-    
-    carregarPergunta();
-}
-
-function carregarPergunta() {
-    if (perguntaAtual < perguntas.length) {
-        const porcentagem = ((perguntaAtual + 1) / perguntas.length) * 100;
-        document.getElementById("progresso").style.width = porcentagem + "%";
-        document.getElementById("contador-pergunta").innerText = `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
-
-        const dadosPergunta = perguntas[perguntaAtual];
-        document.getElementById("texto-pergunta").innerText = dadosPergunta.pergunta;
-        
-        const caixaOpcoes = document.getElementById("caixa-opcoes");
-        caixaOpcoes.innerHTML = "";
-
-        // Embaralhar opções para evitar viés
-        const opcoesEmbaralhadas = [...dadosPergunta.opcoes].sort(() => Math.random() - 0.5);
-
-        opcoesEmbaralhadas.forEach(opcao => {
-            const botao = document.createElement("button");
-            botao.classList.add("btn-opcao");
-            botao.innerText = opcao.texto;
-            botao.onclick = () => processarResposta(opcao.perfil);
-            caixaOpcoes.appendChild(botao);
-        });
-    } else {
-        mostrarResultado();
-    }
-}
-
-function processarResposta(perfilSelecionado) {
-    pontuacao[perfilSelecionado]++;
-    perguntaAtual++;
-    carregarPergunta();
-}
-
-// FUNÇÃO AUXILIAR PARA CALCULAR O PERFIL VENCEDOR
-function calcularPerfilPredominante() {
-    let maiorPerfil = "R";
-    let maiorPontos = -1;
-    
-    for (const perfil in pontuacao) {
-        if (pontuacao[perfil] > maiorPontos) {
-            maiorPontos = pontuacao[perfil];
-            maiorPerfil = perfil;
-        }
-    }
-    return perfis[maiorPerfil] ? perfis[maiorPerfil].titulo : maiorPerfil;
-}
-
-function mostrarResultado() {
-    document.getElementById("progresso").style.width = "100%";
-    document.getElementById("quiz").style.display = "none";
-    document.getElementById("resultado").style.display = "block";
-
-    // Saudação personalizada com o nome
-    document.getElementById("saudacao-usuario").innerText = `Olá, ${dadosUsuario.nome}! Com base nas suas respostas e histórico, identificamos seu perfil predominante:`;
-
-    // Encontrar perfil com maior pontuação
-    let maiorPerfil = "R";
-    let maiorPontos = -1;
-    
-    for (const perfil in pontuacao) {
-        if (pontuacao[perfil] > maiorPontos) {
-            maiorPontos = pontuacao[perfil];
-            maiorPerfil = perfil;
-        }
-    }
-
-    const dadosPerfil = perfis[maiorPerfil];
-    document.getElementById("perfil-titulo").innerText = dadosPerfil.titulo;
-    document.getElementById("perfil-descricao").innerText = dadosPerfil.descricao;
-
-    // Montar lista de carreiras com menus Dropdown (Accordion) interativos
-    const listaCarreirasContainer = document.getElementById("lista-carreiras-dropdowns");
-    listaCarreirasContainer.innerHTML = "";
-    
-    dadosPerfil.carreiras.forEach((carreiraObj) => {
-        const itemDiv = document.createElement("div");
-        itemDiv.classList.add("carreira-item");
-        
-        const headerDiv = document.createElement("div");
-        headerDiv.classList.add("carreira-header");
-        headerDiv.innerText = carreiraObj.nome;
-        
-        const conteudoDiv = document.createElement("div");
-        conteudoDiv.classList.add("carreira-conteudo");
-        conteudoDiv.innerText = carreiraObj.justificativa;
-        
-        // Evento de clique para abrir/fechar o dropdown
-        headerDiv.onclick = () => {
-            const todosItens = listaCarreirasContainer.querySelectorAll('.carreira-item');
-            todosItens.forEach(el => {
-                if (el !== itemDiv) el.classList.remove('ativo');
-            });
-            itemDiv.classList.toggle("ativo");
-        };
-
-        itemDiv.appendChild(headerDiv);
-        itemDiv.appendChild(conteudoDiv);
-        listaCarreirasContainer.appendChild(itemDiv);
-    });
-}
-
-// FUNÇÃO DE FEEDBACK INTEGRADA COM O SEU FORMSPREE (ENVIANDO CADASTRO + TESTE + FEEDBACK)
-async function enviarFeedbackEmail() {
-    const feedback = document.getElementById("texto-feedback").value;
-    const emailUsuario = document.getElementById("input-email-news").value;
-
-    if (!emailUsuario || !emailUsuario.includes("@")) {
-        alert("Por favor, insira um e-mail válido.");
-        return;
-    }
-
-    const perfilResultado = calcularPerfilPredominante();
-
-    try {
-        const resposta = await fetch("https://formspree.io/f/mzdnnlpo", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email: emailUsuario,
-                feedback: feedback,
-                // Dados completos de cadastro do usuário
-                nome: dadosUsuario.nome,
-                nascimento: dadosUsuario.nascimento,
-                escolaridade: dadosUsuario.escolaridade,
-                cursos: dadosUsuario.cursos,
-                profissao: dadosUsuario.profissao,
-                experiencia: dadosUsuario.experiencia,
-                // Resultado do teste
-                perfilPredominante: perfilResultado
-            })
-        });
-
-        if (resposta.ok) {
-            alert(`Obrigado pelo feedback, ${dadosUsuario.nome}! Sua mensagem foi enviada com sucesso.`);
-            document.getElementById("texto-feedback").value = "";
-            document.getElementById("input-email-news").value = "";
-        } else {
-            alert("Ocorreu um erro ao enviar. Tente novamente em instantes.");
-        }
-    } catch (erro) {
-        alert("Erro de conexão ao enviar o feedback.");
-    }
-}
-
-function desbloquearRelatorioCompleto() {
-    // Link oficial do Mercado Pago integrado
-    const linkMercadoPago = "https://mpago.la/1GrqnKR";
-    window.open(linkMercadoPago, "_blank");
-}
-
-function reiniciarTeste() {
-    perguntaAtual = 0;
-    pontuacao = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
-    dadosUsuario = { nome: "", nascimento: "", escolaridade: "", cursos: "", profissao: "", experiencia: "" };
-    
-    document.getElementById("form-cadastro").reset();
-    document.getElementById("resultado").style.display = "none";
-    document.getElementById("tela-apresentacao").style.display = "block";
-}
+const tipos=['R','I','A','S','E','C'];
+const extras=[['Qual atividade você gostaria de experimentar em um curso?','Montar um circuito','Investigar uma hipótese','Criar uma ilustração','Ensinar uma habilidade','Planejar um negócio','Organizar documentos'],['Qual tarefa escolheria em uma feira escolar?','Instalar equipamentos','Analisar os dados da feira','Criar a identidade visual','Recepcionar visitantes','Negociar patrocínios','Controlar inscrições'],['Que resultado mais te satisfaz?','Um equipamento funcionando','Uma explicação comprovada','Uma obra original','Uma pessoa aprendendo','Uma meta de vendas alcançada','Um processo sem erros'],['Que desafio gostaria de enfrentar?','Reparar uma máquina','Investigar a qualidade da água','Produzir um vídeo','Ajudar alguém a estudar','Coordenar uma campanha','Organizar um inventário'],['Qual atividade você escolheria para conhecer uma profissão?','Acompanhar uma oficina','Visitar um centro de pesquisa','Conhecer um estúdio criativo','Acompanhar uma equipe de atendimento','Visitar uma empresa comercial','Conhecer um setor administrativo']];
+extras.forEach(([pergunta,...opcoes])=>perguntas.push({pergunta,opcoes:opcoes.map((texto,i)=>({texto,perfil:tipos[i]}))}));
+// Faixas editoriais provisórias: não representam pesquisa salarial.
+const catalogo={R:[['Técnico em Mecânica',2200,3500,'Técnico em Mecânica'],['Técnico em Automação Industrial',2300,3800,'Técnico em Automação'],['Eletricista de manutenção',1900,3200,'Curso profissionalizante / técnico'],['Técnico em Agropecuária',1900,3200,'Técnico em Agropecuária'],['Técnico em Edificações',2200,3500,'Técnico em Edificações'],['Mecânico de manutenção',2000,3500,'Curso técnico ou profissionalizante']],I:[['Desenvolvedor de software júnior',2800,5000,'ADS, Computação ou formação prática'],['Analista de dados júnior',2800,4500,'Estatística, TI ou áreas afins'],['Técnico de laboratório',1800,3000,'Curso técnico pertinente'],['Analista de qualidade júnior',2300,3800,'Qualidade, Engenharia ou áreas afins'],['Analista de testes de software',2500,4200,'TI ou formação prática'],['Assistente de pesquisa',1800,3000,'Formação na área de pesquisa']],A:[['Designer gráfico',1800,3200,'Design ou formação prática'],['Designer UX/UI júnior',2500,4500,'Design, TI ou portfólio'],['Editor de vídeo',1800,3200,'Audiovisual ou formação prática'],['Ilustrador',1600,3000,'Artes ou portfólio'],['Assistente de criação',1700,2800,'Publicidade ou Design'],['Fotógrafo assistente',1500,2500,'Fotografia ou formação prática']],S:[['Técnico em Enfermagem',2200,3500,'Técnico em Enfermagem e registro'],['Assistente de RH',1800,2800,'RH ou Administração'],['Professor de educação básica',2500,4500,'Licenciatura'],['Assistente social',2500,4000,'Serviço Social e registro'],['Fisioterapeuta',2500,4000,'Fisioterapia e registro'],['Educador social',1700,2800,'Formação conforme vaga']],E:[['Assistente comercial',1800,3000,'Ensino médio ou Gestão Comercial'],['Vendedor interno',1600,2800,'Ensino médio; comissões variáveis'],['Analista de marketing júnior',2400,4000,'Marketing ou Publicidade'],['Assistente de projetos',2000,3300,'Administração ou áreas afins'],['Assistente de comércio exterior',2200,3500,'Comércio Exterior'],['Analista administrativo júnior',2300,3700,'Administração']],C:[['Assistente administrativo',1700,2600,'Ensino médio ou técnico'],['Assistente contábil',1900,3000,'Contabilidade ou técnico'],['Assistente de logística',1800,2900,'Logística ou técnico'],['Auxiliar financeiro',1700,2700,'Administração ou Finanças'],['Assistente de estoque',1600,2500,'Ensino médio ou Logística'],['Analista de compliance júnior',2600,4300,'Direito, Administração ou áreas afins']]};
+const $=id=>document.getElementById(id);let atual=0,respostas=[],ordens=[],ranking=[];const dinheiro=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function tela(id){['tela-apresentacao','quiz','resultado'].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+$('nascimento').max=new Date().toLocaleDateString('sv-SE');
+$('form-cadastro').onsubmit=e=>{e.preventDefault();Object.keys(dadosUsuario).forEach(k=>dadosUsuario[k]=$(k).value.trim());atual=0;respostas=[];ordens=perguntas.map(p=>shuffle(p.opcoes));tela('quiz');render()};
+function render(){ $('progresso').style.width=`${respostas.filter(Boolean).length/perguntas.length*100}%`;$('contador-pergunta').textContent=`Pergunta ${atual+1} de ${perguntas.length}`;$('texto-pergunta').textContent=perguntas[atual].pergunta;$('caixa-opcoes').replaceChildren();ordens[atual].forEach(o=>{const b=document.createElement('button');b.className='btn-opcao';b.textContent=o.texto;b.setAttribute('aria-pressed',respostas[atual]===o.perfil);b.onclick=()=>{respostas[atual]=o.perfil;if(++atual===perguntas.length)resultado();else render()};$('caixa-opcoes').append(b)});$('voltar').disabled=atual===0;$('texto-pergunta').focus()}
+$('voltar').onclick=()=>{if(atual>0){atual--;render()}};
+// Seleção exploratória: distribuição proporcional dos interesses, sem alegar precisão por profissão.
+function selecionarCarreiras(ranking){const grupos=ranking.filter(x=>x.p>0).map(x=>({...x, usados:0}));const saida=[];while(saida.length<5){const candidatos=grupos.filter(x=>x.usados<catalogo[x.t].length);if(!candidatos.length)break;const melhor=Math.max(...candidatos.map(x=>x.p/(x.usados+1)));const empatados=candidatos.filter(x=>x.p/(x.usados+1)===melhor);const g=empatados[Math.floor(Math.random()*empatados.length)];saida.push({t:g.t,item:catalogo[g.t][g.usados++]});}return saida;}
+function calcularIdade(data){const [ano,mes,dia]=data.split('-').map(Number);const hoje=new Date();let idade=hoje.getFullYear()-ano;if(hoje.getMonth()+1<mes||(hoje.getMonth()+1===mes&&hoje.getDate()<dia))idade--;return idade;}
+function resultado(){const pontos=Object.fromEntries(tipos.map(t=>[t,0]));respostas.forEach(t=>pontos[t]++);ranking=tipos.map(t=>({t,p:pontos[t]})).sort((a,b)=>b.p-a.p);const positivos=ranking.filter(x=>x.p>0);const corte=positivos[Math.min(2,positivos.length-1)].p;const destaque=positivos.filter(x=>x.p>=corte);const lideres=ranking.filter(x=>x.p===ranking[0].p);$('saudacao-usuario').textContent=`Olá, ${dadosUsuario.nome}! Estas são sugestões baseadas nas suas respostas.`;$('perfil-titulo').textContent='Perfis predominantes: '+destaque.map(x=>x.t).join(' / ');$('perfil-descricao').textContent=lideres.map(x=>perfis[x.t].descricao).join(' ')+' Empates são apresentados juntos, inclusive no limite dos três primeiros.';$('grafico').replaceChildren();ranking.forEach(({t,p})=>{const row=document.createElement('div');row.className='score';row.textContent=`${perfis[t].titulo} — ${p} de 20 (${p*5}% das escolhas)`;const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('div');fill.style.width=p*5+'%';bar.append(fill);$('grafico').append(row,bar)});$('lista-carreiras-dropdowns').replaceChildren();selecionarCarreiras(ranking).forEach(({t, item})=>{const [nome,min,max,curso]=item;const d=document.createElement('details');d.className='career';const sum=document.createElement('summary');sum.textContent=nome;const sal=document.createElement('span');sal.className='salary';sal.textContent=`${dinheiro(min)} – ${dinheiro(max)} / mês (estimativa provisória)`;sum.append(sal);const p=document.createElement('p');p.textContent=`Formação: ${curso}. Área sugerida por sua afinidade com o perfil ${perfis[t].titulo}.`;d.append(sum,p);$('lista-carreiras-dropdowns').append(d)});tela('resultado')}
+$('feedback-form').onsubmit=async e=>{e.preventDefault();$('enviar').disabled=true;try{const r=await fetch('https://formspree.io/f/mzdnnlpo',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nome:dadosUsuario.nome,idade:`${calcularIdade(dadosUsuario.nascimento)} anos`,escolaridade:dadosUsuario.escolaridade,email:$('input-email-news').value,feedback:$('texto-feedback').value,perfilPredominante:ranking.filter(x=>x.p===ranking[0].p).map(x=>perfis[x.t].titulo).join(' / ')})});if(!r.ok)throw Error();$('feedback-status').textContent='Obrigado! Feedback enviado.';e.target.reset()}catch{$('feedback-status').textContent='Não foi possível enviar. Tente novamente.'}finally{$('enviar').disabled=false}};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pix').value.trim());$('pix-status').textContent='Código copiado!'}catch{$('pix').focus();$('pix').select();$('pix-status').textContent='Selecione e copie o código manualmente.'}};
+$('pdf').onclick=()=>{const ds=[...$('lista-carreiras-dropdowns').querySelectorAll('details')];const estado=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=estado[i])};
+$('reiniciar').onclick=()=>{$('form-cadastro').reset();$('feedback-form').reset();$('feedback-status').textContent='';$('pix-status').textContent='';Object.keys(dadosUsuario).forEach(k=>dadosUsuario[k]='');respostas=[];ranking=[];tela('tela-apresentacao')};
